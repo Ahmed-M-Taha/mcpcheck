@@ -1,0 +1,44 @@
+name: Rule idea or false positive
+description: Suggest a check, or tell us a rule is too noisy
+title: "[rule] "
+labels: [rules]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this?
+      options:
+        - New rule
+        - False positive
+        - False negative (missed finding)
+        - Severity is wrong
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule id (if it exists)
+      placeholder: MCP003
+    validations:
+      required: false
+  - type: textarea
+    id: case
+    attributes:
+      label: The config shape
+      description: A minimal, redacted example. Use `example.com` and fake keys.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this matters (or why it does not)
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed detection logic
+      description: Which key, flag, or pattern should trigger it? What should never trigger it?
+    validations:
+      required: false

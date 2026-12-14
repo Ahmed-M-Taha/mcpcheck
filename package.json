@@ -1,0 +1,51 @@
+{
+  "name": "mcpcheck",
+  "version": "0.1.0",
+  "description": "Offline security linter for MCP configurations. Finds leaked secrets, unpinned packages, over-broad permissions and config drift. Zero dependencies, no network, no telemetry.",
+  "type": "module",
+  "bin": {
+    "mcpcheck": "bin/mcpcheck.js"
+  },
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "docs/rules.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:watch": "node --test --watch",
+    "demo": "node bin/mcpcheck.js demo",
+    "lint:rules": "node bin/mcpcheck.js --list-rules"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "security",
+    "linter",
+    "audit",
+    "cli",
+    "llm",
+    "ai-agents",
+    "supply-chain",
+    "sarif"
+  ],
+  "license": "MIT",
+  "author": "Ahmed Taha",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ahmed-M-Taha/mcpcheck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Ahmed-M-Taha/mcpcheck/issues"
+  },
+  "homepage": "https://github.com/Ahmed-M-Taha/mcpcheck#readme"
+}

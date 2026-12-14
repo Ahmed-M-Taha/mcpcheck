@@ -1,0 +1,12 @@
+node_modules/
+coverage/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.idea/
+/.vscode/*
+!/.vscode/extensions.json
+*.sarif
+.env
+.env.*
