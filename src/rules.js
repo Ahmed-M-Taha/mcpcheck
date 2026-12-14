@@ -466,6 +466,10 @@ function secretFindings(server) {
     } catch {
       // A malformed URL is not a secret; transport rules ignore it too.
     }
+    if (!isPlaceholder(server.url)) {
+      const label = detectPattern(server.url);
+      if (label) add('server URL', server.url, label);
+    }
   }
 
   server.args.forEach((arg, index) => {

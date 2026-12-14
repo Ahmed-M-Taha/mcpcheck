@@ -73,10 +73,11 @@ test('MCP003 finds literal secrets in env, headers, args and URLs', () => {
     },
     arg: { command: 'node', args: ['server.js', `--api-key=${FAKE_OPENAI_KEY}`] },
     url: { url: 'postgres://app:hunter2@db.internal:5432/app' },
+    query: { url: `https://mcp.example.com/sse?api_key=${FAKE_OPENAI_KEY}` },
     aws: { command: 'npx', args: ['pkg@1.0.0'], env: { AWS_ACCESS_KEY_ID: FAKE_AWS_KEY } },
   });
   const secrets = findingsFor(result, 'MCP003');
-  assert.equal(secrets.length, 5);
+  assert.equal(secrets.length, 6);
   assert.ok(secrets.every((finding) => finding.severity === 'critical'));
   assert.ok(secrets.some((finding) => finding.message.includes('env.GITHUB_TOKEN')));
   assert.ok(secrets.some((finding) => finding.message.includes('headers.Authorization')));
