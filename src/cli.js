@@ -232,7 +232,7 @@ function run(opts, streams) {
   }
 
   const configs = loadTargets(targets);
-  const { findings, stats } = analyze(configs, { platform: streams.platform });
+  const { findings, stats } = analyze(configs, { platform: streams.platform, cwd });
   const kept = findings.filter((finding) => !ignore.has(finding.rule));
   const visible = kept.filter((finding) => SEVERITY_RANK[finding.severity] >= SEVERITY_RANK[opts.minSeverity]);
 

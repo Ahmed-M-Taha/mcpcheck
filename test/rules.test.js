@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import os from 'node:os';
+import path from 'node:path';
 import { analyze } from '../src/rules.js';
 import { parseConfigText } from '../src/load.js';
 import {
   FAKE_AWS_KEY,
   FAKE_GITHUB_TOKEN,
   FAKE_OPENAI_KEY,
+  REPO_ROOT,
   auditConfig,
   auditTexts,
   findingsFor,
@@ -236,6 +238,25 @@ test('MCP011 stays quiet for private files and on Windows', () => {
   const servers = { gh: { command: 'npx', args: ['pkg@1.0.0'], env: { GITHUB_TOKEN: FAKE_GITHUB_TOKEN } } };
   assert.deepEqual(findingsFor(auditConfig(servers, { mode: 0o100600, platform: 'linux' }), 'MCP011'), []);
   assert.deepEqual(findingsFor(auditConfig(servers, { mode: 0o100644, platform: 'win32' }), 'MCP011'), []);
+});
+
+test('MCP011 only reports configs outside the current checkout', () => {
+  const servers = { gh: { command: 'npx', args: ['pkg@1.0.0'], env: { GITHUB_TOKEN: FAKE_GITHUB_TOKEN } } };
+  const project = auditConfig(servers, {
+    file: path.join(REPO_ROOT, 'demo', 'mcp.json'),
+    cwd: REPO_ROOT,
+    mode: 0o100644,
+    platform: 'linux',
+  });
+  assert.deepEqual(findingsFor(project, 'MCP011'), []);
+
+  const home = auditConfig(servers, {
+    file: '/home/ada/.cursor/mcp.json',
+    cwd: REPO_ROOT,
+    mode: 0o100644,
+    platform: 'linux',
+  });
+  assert.equal(findingsFor(home, 'MCP011').length, 1);
 });
 
 test('findings are sorted by severity', () => {

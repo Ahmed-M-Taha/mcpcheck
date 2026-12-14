@@ -406,5 +406,7 @@ other users. Other local accounts, backup jobs, and container mounts can read it
 chmod 600 ~/.cursor/mcp.json
 ```
 
-Only reported when a secret finding already exists for the same file. Windows
-ACLs are not inspected.
+Only reported when a secret finding already exists for the same file, and only
+for files outside the current project directory: checked-in configs are expected
+to be world-readable, while a home-directory config is not. Windows ACLs are not
+inspected.

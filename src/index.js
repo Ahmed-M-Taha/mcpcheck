@@ -21,7 +21,7 @@ export function audit({
     : { targets: discoverTargets({ cwd, platform }).targets, missing: [] };
 
   const configs = loadTargets(discovered.targets);
-  const { findings, stats } = analyze(configs, { platform });
+  const { findings, stats } = analyze(configs, { platform, cwd });
   const ignored = new Set(ignore.map((id) => String(id).toUpperCase()));
   const kept = findings.filter((finding) => !ignored.has(finding.rule));
 

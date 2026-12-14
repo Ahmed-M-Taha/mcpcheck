@@ -1,4 +1,5 @@
 import os from 'node:os';
+import path from 'node:path';
 import { isPlainObject, redact, shannonEntropy } from './util.js';
 
 export const SEVERITIES = ['info', 'low', 'medium', 'high', 'critical'];
@@ -212,7 +213,7 @@ function fromConfig(rule, config, message, fix) {
 }
 
 /** Audit normalized configs and servers. Pure: no filesystem or network access. */
-export function analyze(configs, { platform = process.platform } = {}) {
+export function analyze(configs, { platform = process.platform, cwd = process.cwd() } = {}) {
   const findings = [];
 
   for (const config of configs) {
@@ -243,6 +244,9 @@ export function analyze(configs, { platform = process.platform } = {}) {
     for (const config of configs) {
       if (!config.isPrimary || !config.mode) continue;
       if (!filesWithSecrets.has(config.file)) continue;
+      // Project configs are expected to be 0644 in a checkout; the permission
+      // risk we care about is a home-directory config readable by other users.
+      if (isInside(cwd, config.file)) continue;
       if ((config.mode & 0o077) === 0) continue;
       const mode = (config.mode & 0o777).toString(8).padStart(3, '0');
       findings.push(fromConfig(
@@ -254,6 +258,11 @@ export function analyze(configs, { platform = process.platform } = {}) {
   }
 
   return { findings: dedupeFindings(findings).sort(compareFindings), stats: { configs: configs.length, servers: servers.length } };
+}
+
+function isInside(parent, file) {
+  const relative = path.relative(path.resolve(parent), path.resolve(file));
+  return Boolean(relative) && !relative.startsWith('..') && !path.isAbsolute(relative);
 }
 
 function dedupeFindings(findings) {

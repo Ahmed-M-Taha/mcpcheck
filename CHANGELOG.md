@@ -15,3 +15,5 @@ First release.
 - Secrets are redacted in every format; no network access; zero dependencies.
 - Config file (`.mcpcheck.json`), severity threshold, rule ignores, and a
   composite GitHub Action.
+- MCP011 reports home-directory configs only; checked-in project files are not
+  flagged for being world-readable.

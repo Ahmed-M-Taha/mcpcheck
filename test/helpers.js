@@ -24,7 +24,7 @@ export function auditConfig(servers, options = {}) {
     text,
     mode: options.mode ?? null,
   });
-  const result = analyze(configs, { platform: options.platform ?? 'linux' });
+  const result = analyze(configs, { platform: options.platform ?? 'linux', cwd: options.cwd });
   return { ...result, configs };
 }
 

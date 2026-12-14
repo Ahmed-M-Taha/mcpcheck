@@ -304,7 +304,8 @@ critical finding is still critical at 72/100.
 
 - Codex CLI (`config.toml`) and Zed are not parsed yet.
 - MCP007 only understands common wildcard shapes; client schemas change.
-- `MCP011` is POSIX-only (Windows ACLs are not checked).
+- `MCP011` is POSIX-only and skips files inside the current project checkout
+  (Windows ACLs are not checked).
 - No auto-fix: pinning a version or rotating a key needs a human decision.
 
 ## Contributing
