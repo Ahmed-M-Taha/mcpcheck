@@ -27,7 +27,7 @@ CRITICAL MCP003 claude-desktop > postgres    | demo/claude_desktop_config.json
 Requires **Node.js 18+**. Nothing to install:
 
 ```bash
-npx mcpcheck
+npx @ahmed-m-taha/mcpcheck
 ```
 
 To run the latest unreleased commit instead:
@@ -218,7 +218,7 @@ jobs:
         with:
           node-version: 22
       - name: Audit MCP configs
-        run: npx mcpcheck@0.1.1 . --format sarif --output mcpcheck.sarif --fail-on high
+        run: npx @ahmed-m-taha/mcpcheck@0.1.1 . --format sarif --output mcpcheck.sarif --fail-on high
       - name: Upload SARIF
         if: always()
         uses: github/codeql-action/upload-sarif@v3

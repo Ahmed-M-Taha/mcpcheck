@@ -2,7 +2,8 @@
 
 ## 0.1.1 — 2026-12-14
 
-- Published to npm: `npx mcpcheck`.
+- Published to npm as `@ahmed-m-taha/mcpcheck`:
+  `npx @ahmed-m-taha/mcpcheck`.
 - Install docs and the CI example now use the registry package.
 
 ## 0.1.0 — 2026-12-14
