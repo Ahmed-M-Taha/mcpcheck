@@ -27,7 +27,13 @@ CRITICAL MCP003 claude-desktop > postgres    | demo/claude_desktop_config.json
 Requires **Node.js 18+**. Nothing to install:
 
 ```bash
-npx github:Ahmed-M-Taha/mcpcheck
+npx mcpcheck
+```
+
+To run the latest unreleased commit instead:
+
+```bash
+npx --yes github:Ahmed-M-Taha/mcpcheck
 ```
 
 Or clone it and run the file directly:
@@ -41,7 +47,7 @@ On the deliberately broken [`demo/`](demo) fixtures, `mcpcheck` prints this
 (`--min-severity high` used to keep the example short; the full run finds 15 issues):
 
 ```text
-mcpcheck 0.1.0  |  5 configs  |  10 servers
+mcpcheck 0.1.1  |  5 configs  |  10 servers
 
   CRITICAL MCP003 claude-desktop > postgres    | demo/claude_desktop_config.json
     AWS access key ID stored in plain text at env.AWS_ACCESS_KEY_ID - AKIA... (20 chars)
@@ -212,7 +218,7 @@ jobs:
         with:
           node-version: 22
       - name: Audit MCP configs
-        run: npx github:Ahmed-M-Taha/mcpcheck . --format sarif --output mcpcheck.sarif --fail-on high
+        run: npx mcpcheck@0.1.1 . --format sarif --output mcpcheck.sarif --fail-on high
       - name: Upload SARIF
         if: always()
         uses: github/codeql-action/upload-sarif@v3
@@ -224,7 +230,7 @@ jobs:
 There is also a composite action in [`action.yml`](action.yml):
 
 ```yaml
-- uses: Ahmed-M-Taha/mcpcheck@v0.1.0
+- uses: Ahmed-M-Taha/mcpcheck@v0.1.1
   with:
     paths: .
     fail-on: high

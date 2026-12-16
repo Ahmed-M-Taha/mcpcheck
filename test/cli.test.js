@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { VERSION } from '../src/version.js';
 import { REPO_ROOT, tempDir, writeFile } from './helpers.js';
 
 const BIN = path.join(REPO_ROOT, 'bin', 'mcpcheck.js');
@@ -20,7 +21,7 @@ function run(args, options = {}) {
 test('cli exits 1 when the demo has findings at or above the threshold', () => {
   const result = run([DEMO, '--no-color']);
   assert.equal(result.status, 1);
-  assert.match(result.stdout, /mcpcheck 0\.1\.0/);
+  assert.ok(result.stdout.includes(`mcpcheck ${VERSION}`));
   assert.match(result.stdout, /MCP005/);
   assert.match(result.stdout, /Score \d+\/100/);
   assert.ok(!result.stdout.includes('\u001b['));
@@ -89,7 +90,7 @@ test('cli --config reports a missing file', () => {
 test('cli --version and --list-rules work without scanning', () => {
   const version = run(['--version']);
   assert.equal(version.status, 0);
-  assert.equal(version.stdout.trim(), 'mcpcheck 0.1.0');
+  assert.equal(version.stdout.trim(), `mcpcheck ${VERSION}`);
 
   const rules = run(['--list-rules']);
   assert.equal(rules.status, 0);

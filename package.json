@@ -1,6 +1,6 @@
 {
   "name": "mcpcheck",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline security linter for MCP configurations. Finds leaked secrets, unpinned packages, over-broad permissions and config drift. Zero dependencies, no network, no telemetry.",
   "type": "module",
   "bin": {
